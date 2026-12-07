@@ -18,7 +18,8 @@
 }
 
 .logo img {
-  height: 100px;
+  height: 64px;
+  display: block;
   cursor: pointer;
 }
 
@@ -230,7 +231,8 @@
   }
 
   .headlogo img {
-    height: 80px;
+    height: 64px;
+    display: block;
   }
 
   .logo {

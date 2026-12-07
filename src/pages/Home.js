@@ -7,6 +7,7 @@ import Marquee from "../components/Marquee/Marquee";
 import SEO from "../components/SEO/SEO";
 import { cldHero, cldThumb } from "../utils/cloudinary";
 import API_URL from "../config";
+import fallbackReviews from "../data/reviews";
 import "./Home.css";
 
 const reviewResponsive = {
@@ -33,6 +34,7 @@ const topImages = [
 const Home = () => {
   const [homeImages, setHomeImages] = useState({});
   const [reviews, setReviews] = useState([]);
+  const [reviewsLoaded, setReviewsLoaded] = useState(false);
   const [currentTopIndex, setCurrentTopIndex] = useState(0);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 1440);
 
@@ -71,6 +73,8 @@ const Home = () => {
         setReviews(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error("Failed to fetch reviews:", err);
+      } finally {
+        setReviewsLoaded(true);
       }
     };
 
@@ -98,6 +102,8 @@ const Home = () => {
     { name: "home4", title: "Lighting Ceiling Decor & Furniture" },
     { name: "home5", title: "Entertainment & Production Services" },
   ];
+
+  const displayReviews = reviews.length > 0 ? reviews : fallbackReviews;
 
   return (
     <div className="home">
@@ -159,7 +165,7 @@ const Home = () => {
         </Reveal>
       ))}
 
-      {reviews.length > 0 && (
+      {reviewsLoaded && displayReviews.length > 0 && (
         <>
           <Reveal>
             <div className="section reviews-section">
@@ -171,11 +177,11 @@ const Home = () => {
           <div className="reviews-carousel-wrap">
             <Carousel
               responsive={reviewResponsive}
-              infinite={reviews.length > 1}
-              autoPlay={reviews.length > 1}
+              infinite={displayReviews.length > 1}
+              autoPlay={displayReviews.length > 1}
               autoPlaySpeed={5000}
               arrows={false}
-              showDots={reviews.length > 1}
+              showDots={displayReviews.length > 1}
               swipeable
               draggable
               keyBoardControl
@@ -184,8 +190,8 @@ const Home = () => {
               containerClass="reviews-carousel"
               itemClass="review-slide"
             >
-              {reviews.map((item) => (
-                <div key={item._id} className="review-card">
+              {displayReviews.map((item) => (
+                <div key={item._id || item.id} className="review-card">
                   <p className="review-text">“{item.review}”</p>
                   <p className="review-name">— {item.name}</p>
                 </div>

@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="footer-section logo-section">
         <img
           style={{ color: "white" }}
-          src="/logo-modified.jpg"
+          src="/logo.jpg"
           alt="Events Glamour logo"
           className="footer-logo"
         />
